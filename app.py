@@ -21,7 +21,7 @@ credentials = {
     "aws_secret_key": os.environ.get("AWS_SECRET_KEY")
 }
 
-PASSWORD = os.environ.get("APP_PASSWORD", "12y11")
+PASSWORD = os.environ.get("APP_PASSWORD", "password")
 
 # --- DB 初期化 ---
 DB_PATH = "history.db"
