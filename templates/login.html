@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <title>ログイン</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+    .container { max-width: 400px; margin: 100px auto; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    input[type="password"], input[type="submit"] { width: 100%; padding: 10px; margin: 10px 0; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>パスワードでログイン</h2>
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+  <form method="post">
+    <input type="password" name="password" placeholder="パスワード" required>
+    <input type="submit" value="ログイン">
+  </form>
+</div>
+</body>
+</html>

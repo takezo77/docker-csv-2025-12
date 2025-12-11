@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon利益計算ツール</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white shadow-xl rounded-2xl p-8 max-w-md w-full">
+    <h1 class="text-3xl font-bold text-center text-indigo-600 mb-6">Amazon利益計算ツール</h1>
+
+    <form method="post" class="space-y-4">
+      <div>
+        <label class="block font-semibold mb-1">JAN または ASIN</label>
+        <input type="text" name="jan_or_asin" required
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      </div>
+      <div>
+        <label class="block font-semibold mb-1">売値 (JPY)</label>
+        <input type="number" name="price" step="0.01" required
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      </div>
+      <div>
+        <label class="block font-semibold mb-1">仕入値 (JPY)</label>
+        <input type="number" name="cost" step="0.01" required
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      </div>
+      <button type="submit"
+              class="w-full bg-indigo-600 text-white py-2 rounded-lg font-bold hover:bg-indigo-500 transition-colors">
+        計算
+      </button>
+    </form>
+
+    {% if error %}
+      <p class="mt-4 text-red-500 font-semibold text-center">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+      <div class="mt-6 bg-indigo-50 p-4 rounded-xl shadow-inner">
+        <h2 class="text-xl font-bold text-indigo-700 mb-2 text-center">結果</h2>
+        <ul class="space-y-1 text-gray-800">
+          <li><span class="font-semibold">総手数料:</span> {{ result.total_fee }} JPY</li>
+          <li><span class="font-semibold">ReferralFee:</span> {{ result.referral_fee }} JPY</li>
+          <li><span class="font-semibold">FBA手数料:</span> {{ result.fba_fee }} JPY</li>
+          <li><span class="font-semibold">利益:</span> {{ result.profit }} JPY</li>
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>
