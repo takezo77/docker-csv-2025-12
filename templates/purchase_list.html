@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仕入れリスト</title>
+
+<style>
+    body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: #f5f6fa;
+        color: #333;
+    }
+
+    h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+
+    /* CSVボタン */
+    a.csv-button {
+        display: block;
+        text-align: center;
+        background: #4CAF50;
+        color: white;
+        padding: 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    a.csv-button:hover {
+        background: #45a049;
+    }
+
+    .summary-box {
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    .summary-item {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 15px;
+    }
+
+    .history-card {
+        display: flex;
+        gap: 20px;
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        align-items: flex-start;
+    }
+
+    .history-image {
+        flex-shrink: 0;
+        width: 120px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f0f0f0;
+        border-radius: 8px;
+    }
+    .history-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    .no-img {
+        font-size: 12px;
+        color: #888;
+        text-align: center;
+    }
+
+    .history-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 15px;
+        flex: 1;
+    }
+
+    .history-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 6px;
+        word-break: break-word;
+    }
+
+    .history-row {
+        display: flex;
+        gap: 6px;
+        justify-content: flex-start;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    .history-label {
+        font-weight: bold;
+        color: #444;
+    }
+    .history-value {
+        color: #222;
+    }
+
+    .delete-link {
+        color: #e74c3c;
+        font-weight: bold;
+        text-decoration: none;
+    }
+    .delete-link:hover {
+        text-decoration: underline;
+    }
+
+    /* 幅が極端に狭い時 */
+    @media screen and (max-width: 500px) {
+        .history-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .history-image {
+            width: 100%;
+            height: auto;
+        }
+        .history-info {
+            width: 100%;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+<h2>仕入れリスト</h2>
+
+<!-- CSV 出力ボタン -->
+<a href="/purchase_list_csv" class="csv-button">CSV 出力</a>
+
+<div class="summary-box">
+    <div class="summary-item"><strong>総利益：</strong> ¥{{ total_profit }}</div>
+    <div class="summary-item"><strong>総仕入れ額：</strong> ¥{{ total_cost }}</div>
+</div>
+
+<div class="history-list">
+
+    {% for p in purchases %}
+    <div class="history-card">
+
+        <!-- 左：縦いっぱい画像 -->
+        <div class="history-image">
+            {% if p.image_url %}
+                <img src="{{ p.image_url }}" alt="商品画像">
+            {% else %}
+                <span class="no-img">No Image</span>
+            {% endif %}
+        </div>
+
+        <!-- 右：情報 -->
+        <div class="history-info">
+            <!-- 商品名（大きめ・ラベルなし） -->
+            <div class="history-name">{{ p.title }}</div>
+
+            <div class="history-row">
+                <span class="history-label">ASIN</span>
+                <span class="history-value">{{ p.asin }}</span>
+            </div>
+
+            <div class="history-row">
+                <span class="history-label">販売価格</span>
+                <span class="history-value">¥{{ p.price }}</span>
+            </div>
+
+            <div class="history-row">
+                <span class="history-label">仕入れ</span>
+                <span class="history-value">¥{{ p.cost }}</span>
+            </div>
+
+            <div class="history-row">
+                <span class="history-label">利益</span>
+                <span class="history-value" style="color:green;">¥{{ p.profit }}</span>
+            </div>
+
+            <a href="/delete_purchase/{{ p.id }}" class="delete-link">削除</a>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<!-- 戻るボタン -->
+<a href="/" class="csv-button" style="background:#3498db; margin-top:30px;">
+    計算画面へ戻る
+</a>
+
+</body>
+</html>
