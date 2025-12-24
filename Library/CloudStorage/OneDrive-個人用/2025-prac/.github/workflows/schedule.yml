@@ -1,0 +1,21 @@
+name: Daily CSV Upload
+
+# 実行タイミング
+on:
+  schedule:
+    - cron: "0 22 * * *"  # UTC 22:00 = JST 7:00
+  workflow_dispatch:  # 手動実行も可能
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v3
+
+      - name: Docker イメージをビルド
+        run: docker build -t my-automation-app .
+
+      - name: Docker コンテナを実行
+        run: docker run --rm -e GOOGLE_CREDENTIALS="${{ secrets.GOOGLE_CREDENTIALS }}" my-automation-app
